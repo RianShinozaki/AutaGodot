@@ -28,7 +28,7 @@ func _ready():
 		add_child(_new_link)
 		_new_link.position = Vector2(0, 16 * i)
 		
-		_pin_joint = _new_link.get_node("PinJoint2D")
+		_pin_joint = _new_link.get_node("RigidBody2D/PinJoint2D")
 		_pin_joint.node_a = _pin_joint.get_path_to(_previous_joint)
 		_pin_joint.node_b = _pin_joint.get_path_to(_new_link.get_node("RigidBody2D"))
 		_previous_joint = _new_link.get_node("RigidBody2D")

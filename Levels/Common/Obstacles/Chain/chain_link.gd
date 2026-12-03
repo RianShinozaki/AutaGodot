@@ -59,6 +59,12 @@ func get_lower_chain() -> ChainLink:
 		return self
 	else:
 		return _return
+	
+func set_mass(_mass: float):
+	get_node("RigidBody2D").mass = _mass
+	
+func return_default_mass():
+	get_node("RigidBody2D").mass = default_weight
 
 func become_hot():
 	hot = true

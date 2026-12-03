@@ -15,9 +15,11 @@ static var instance: Auta
 signal orbed
 signal quick_respawned
 
+func _enter_tree():
+	instance = self
+	
 func _ready() -> void:
 	GameCamera.instance.targets.append(self)
-	instance = self
 	
 	unlocked_orb = Global.visited_scanner
 	if Global.save_point_pos != Vector2.ZERO:

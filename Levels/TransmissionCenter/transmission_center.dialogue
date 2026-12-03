@@ -83,27 +83,28 @@ Some text is burned onto the weakly flickering monitor.
 => END
 
 ~ reflection
-(...What is this?)
-(...Is this me?)
+(...So. Something's not right here.)
 => END
 
 ~ reflection_2
-(This can't be real... I can't be...)
+(It's taking me a worryingly long time to figure out what. I think it's my eyes.)
+(Were they always this blue? If not, what should they be?)
 => END
 
 ~ reflection_3
-(That can't be what I look like.)
+(This really isn't what a human looks like, is it?)
+(If it was, would I feel this... revulsion?)
+(Why can't I remember?)
 => END
 
 ~ reflection_4
-(That can't be my face.)
-(That can't be my skin.)
-(That's not my hand.)
-(Those aren't my eyes.)
+(I don't like looking at this, but I can't look away.)
+(Panic is rippling like electricity beneath my skin...)
+(...Because I'm suddenly realizing I don't know what anyone else looks like either.)
 => END
 
 ~ reflection_5
-[speed=0.4](This can't be me.)[next=auto]
+[speed=0.6](Why is this making my head hurt...?)[next=auto]
 => END
 
 ~ warning

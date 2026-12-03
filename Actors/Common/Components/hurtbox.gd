@@ -8,6 +8,8 @@ var entity: CollisionEntity
 @export var ignores: Array[Hitbox]
 var brief_invincibility = false
 
+signal hurtbox_entered(_area: Area2D)
+
 func _ready() -> void:
 	area_entered.connect(on_area_entered)
 	if entity_hitbox:
@@ -28,5 +30,6 @@ func on_area_entered(_area: Area2D):
 				entity.process_damage(_area)
 		_area.on_impact(self)
 	
+	hurtbox_entered.emit(_area)
 	await get_tree().create_timer(0.25).timeout
 	brief_invincibility = false
