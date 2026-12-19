@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c4tscn385rder"
+path="res://.godot/imported/Self Contained Universe.mp3-edbd22ce22e584787cc9ccb1fb9b6097.mp3str"
+
+[deps]
+
+source_file="res://Music/Temp/Self Contained Universe.mp3"
+dest_files=["res://.godot/imported/Self Contained Universe.mp3-edbd22ce22e584787cc9ccb1fb9b6097.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

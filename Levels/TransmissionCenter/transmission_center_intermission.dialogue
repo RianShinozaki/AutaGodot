@@ -1,0 +1,12 @@
+~ echo
+Tess: Oh... maybe I shouldn't shout so loud. Might be more spiders.[next=3.0]
+Tess: [wave]Ooooh[/wave], but maybe if I yell loud enough, they'll hear me at the village?[next=3.0]
+Tess: That'd scare them... they'd be all like [shake]"God, is that you?"[/shake] Hehe.[next=3.0]
+Tess: This is a good idea. Um... Auta, you go first, though, okay?[next=3.0]
+Tess: Hehe! You know, whenever you're ready.[next=3.0]
+=> END
+
+~ dead_spider
+Tess: Yeah, you'll think twice before you try eating me again![next=3.0]
+Tess: ...Auta, throw him again if he so much as twitches, alright?[next=3.0]
+=> END

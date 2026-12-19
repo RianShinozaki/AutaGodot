@@ -5,6 +5,7 @@ extends AnimationPlayer
 var triggered: bool = false
 
 func on_triggered():
+	print("triggered")
 	if triggered: return
 	play(anim_name)
 	if one_shot: triggered = true

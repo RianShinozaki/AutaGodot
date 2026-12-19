@@ -21,5 +21,5 @@ func change_game_world(_world: PackedScene):
 	if is_instance_valid(game_world):
 		game_world.queue_free()
 	var _new_world: GameWorld = _world.instantiate()
-	add_child(_new_world)
+	add_child.call_deferred(_new_world)
 	game_world = _new_world

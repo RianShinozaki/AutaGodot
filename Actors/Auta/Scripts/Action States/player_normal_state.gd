@@ -55,7 +55,7 @@ func _process(delta: float) -> void:
 		
 
 	var _norm := entity.get_floor_normal()
-	var _slope_influence = mov_param.slope_uphill_influence if sign(entity.velocity.x) != sign(_norm.x) else mov_param.slope_downhill_influence
+	var _slope_influence = 1.0 if hor < 0.5 else mov_param.slope_uphill_influence if sign(entity.velocity.x) != sign(_norm.x) else mov_param.slope_downhill_influence
 	var _amount: float = _norm.x * entity.gravity * _slope_influence * delta
 	entity.accelerate_x(_amount, mov_param.absolute_limit * sign(_norm.x), true)
 	

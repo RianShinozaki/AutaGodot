@@ -19,7 +19,7 @@ func _enter_tree():
 	instance = self
 	
 func _ready() -> void:
-	GameCamera.instance.targets.append(self)
+	if GameCamera.instance.targets.is_empty(): GameCamera.instance.targets.append(self)
 	
 	unlocked_orb = Global.visited_scanner
 	if Global.save_point_pos != Vector2.ZERO:

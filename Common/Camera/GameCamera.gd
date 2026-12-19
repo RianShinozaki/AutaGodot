@@ -2,6 +2,7 @@ class_name GameCamera
 
 extends Camera2D
 
+@export var do_fade_in: bool = true
 @export var targets: Array[Node2D]
 @export var target_override: bool = false
 @export var position_override: bool = false
@@ -23,11 +24,17 @@ var zoom_lock: bool
 
 var speed_lines_visible: bool = false
 
+var flat_color: ColorRect
+
 func _enter_tree() -> void:
 	instance = self
+	flat_color = $CanvasLayer/FlatColor
 	if not targets.is_empty():
 		get_camera_target()
 		global_position = target_position
+	if do_fade_in:
+		flat_color.color = Color(0, 0, 0, 1)
+		get_tree().create_tween().tween_property(flat_color, "color", Color(0.032, 0.062, 0.194, 0.0), 2)
 
 func lerp_zoom(_target: int, _trans_time: float = 0.3) -> void:
 	if zoom_lock: return

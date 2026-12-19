@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://clsa37e0xi02r"
+path="res://.godot/imported/transmission_center_intermission.dialogue-8b9cddb419713f2cdf2ac85f6cbfd227.tres"
+
+[deps]
+
+source_file="res://Levels/TransmissionCenter/transmission_center_intermission.dialogue"
+dest_files=["res://.godot/imported/transmission_center_intermission.dialogue-8b9cddb419713f2cdf2ac85f6cbfd227.tres"]
+
+[params]
+
+defaults=true

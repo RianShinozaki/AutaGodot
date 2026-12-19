@@ -35,8 +35,8 @@ fill_to = Vector2(0.512195, 0)
 blend_mode = 1
 
 [sub_resource type="Gradient" id="Gradient_ls5kl"]
-offsets = PackedFloat32Array(0.00874636, 0.399417)
-colors = PackedColorArray(0.278431, 0.0156863, 0.109804, 0.431373, 0.204035, 0.0178255, 0, 0)
+offsets = PackedFloat32Array(0.10531496, 0.5777559)
+colors = PackedColorArray(0.405122, 0.034061193, 0.17244151, 0.68235296, 0.204035, 0.0178255, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_k1pnl"]
 gradient = SubResource("Gradient_ls5kl")
@@ -103,10 +103,17 @@ texture = SubResource("GradientTexture2D_k1pnl")
 [node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=958890160]
 
 [node name="SpeedLines" type="AnimatedSprite2D" parent="Camera2D/CanvasLayer" unique_id=1875806956]
-modulate = Color(1, 1, 1, 0.19607843)
+modulate = Color(1, 1, 1, 0)
 texture_filter = 1
 position = Vector2(766.99994, 429.50006)
 scale = Vector2(3.8349998, 4.9555554)
 sprite_frames = SubResource("SpriteFrames_jgbhd")
 autoplay = "default"
 frame_progress = 0.6097571
+
+[node name="FlatColor" type="ColorRect" parent="Camera2D/CanvasLayer" unique_id=1336692847]
+offset_left = -55.0
+offset_top = -35.0
+offset_right = 1606.0
+offset_bottom = 921.0
+color = Color(0, 0, 0, 0)

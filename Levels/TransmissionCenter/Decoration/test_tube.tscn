@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bofkpl34q8vrj"]
+
+[ext_resource type="Texture2D" uid="uid://dw3mteq1l4lht" path="res://Levels/TransmissionCenter/Decoration/SmallTube.png" id="1_rjxut"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_a4ft3"]
+diffuse_texture = ExtResource("1_rjxut")
+specular_color = Color(0, 0.45054078, 0.84112996, 1)
+specular_shininess = 0.26
+texture_filter = 1
+
+[node name="TestTube" type="Sprite2D" unique_id=114007377]
+z_index = -10
+texture = SubResource("CanvasTexture_a4ft3")
