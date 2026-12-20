@@ -160,6 +160,7 @@ func _end() -> void:
 	super._end()
 	entity.collision_mode = CollisionEntity.COLLISION_MODE_FLOOR
 	anim.get("parameters/playback").start("Jump", true)
+	anim.get("parameters/Jump/playback").start("FlipToJump", true)
 	auta.can_orb = false
 	auta.recharge_orb = false
 	auta.orb_timer = orb_param.orb_recharge_time

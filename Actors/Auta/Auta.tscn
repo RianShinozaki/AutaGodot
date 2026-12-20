@@ -160,6 +160,23 @@ tracks/0/keys = {
 "values": [56, 57, 58, 59, 60, 61, 62, 63]
 }
 
+[sub_resource type="Animation" id="Animation_t5t51"]
+resource_name = "FlipToJump"
+length = 0.3125
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Art:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0625, 0.125, 0.1875, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [75, 76, 80, 81, 82]
+}
+
 [sub_resource type="Animation" id="Animation_aev23"]
 resource_name = "FromDuck"
 length = 0.07
@@ -191,7 +208,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [52]
+"values": [89]
 }
 
 [sub_resource type="Animation" id="Animation_hcra8"]
@@ -481,7 +498,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.0769231),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [50, 51]
+"values": [87, 88]
 }
 
 [sub_resource type="Animation" id="Animation_1pfnt"]
@@ -570,6 +587,23 @@ tracks/0/keys = {
 "values": [53, 54]
 }
 
+[sub_resource type="Animation" id="Animation_6fcbw"]
+resource_name = "ToSlide"
+length = 0.06
+step = 0.08
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Art:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [86]
+}
+
 [sub_resource type="Animation" id="Animation_doylp"]
 resource_name = "To_Rope"
 length = 0.3332
@@ -611,6 +645,7 @@ _data = {
 &"Fall": SubResource("Animation_oogdo"),
 &"Fall_Done": SubResource("Animation_g74bq"),
 &"FastRun": SubResource("Animation_c5pnh"),
+&"FlipToJump": SubResource("Animation_t5t51"),
 &"FromDuck": SubResource("Animation_aev23"),
 &"FromSlide": SubResource("Animation_g0kfn"),
 &"Hurt": SubResource("Animation_hcra8"),
@@ -627,6 +662,7 @@ _data = {
 &"ThrowFlip": SubResource("Animation_1pfnt"),
 &"ThrowSpin": SubResource("Animation_ln1gp"),
 &"ToOrb": SubResource("Animation_t46mf"),
+&"ToSlide": SubResource("Animation_6fcbw"),
 &"To_Rope": SubResource("Animation_doylp"),
 &"Turn": SubResource("Animation_2r0hl")
 }
@@ -1019,6 +1055,9 @@ animation = &"Duck"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h41u2"]
 animation = &"FromDuck"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6fcbw"]
+animation = &"FromSlide"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ycl7s"]
 animation = &"Idle"
 
@@ -1030,6 +1069,12 @@ animation = &"Run"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mt5hc"]
 animation = &"Skate"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ws1fp"]
+animation = &"Slide"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_43xwb"]
+animation = &"ToSlide"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2yium"]
 animation = &"Turn"
@@ -1074,11 +1119,29 @@ advance_expression = "anim_skating == true"
 advance_mode = 2
 advance_expression = "anim_skating == false"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ywyln"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_406y7"]
+advance_mode = 2
+advance_expression = "abs(velocity.x) < 30f"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8kgdy"]
+advance_mode = 2
+advance_expression = "abs(velocity.x) > 160f"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2q13o"]
+switch_mode = 2
+advance_mode = 2
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_eg2nn"]
 states/Duck/node = SubResource("AnimationNodeAnimation_u2e3c")
 states/Duck/position = Vector2(25, -125)
 states/FromDuck/node = SubResource("AnimationNodeAnimation_h41u2")
 states/FromDuck/position = Vector2(278, -27.2)
+states/FromSlide/node = SubResource("AnimationNodeAnimation_6fcbw")
+states/FromSlide/position = Vector2(371.59998, -176.03099)
 states/Idle/node = SubResource("AnimationNodeAnimation_ycl7s")
 states/Idle/position = Vector2(368, 111.6)
 states/Land/node = SubResource("AnimationNodeAnimation_t3x3s")
@@ -1087,11 +1150,15 @@ states/Run/node = SubResource("AnimationNodeAnimation_hvtho")
 states/Run/position = Vector2(562.4, 110.64)
 states/Skate/node = SubResource("AnimationNodeAnimation_mt5hc")
 states/Skate/position = Vector2(611, 199)
+states/Slide/node = SubResource("AnimationNodeAnimation_ws1fp")
+states/Slide/position = Vector2(263.6, -207.231)
 states/Start/position = Vector2(165, 113.24)
+states/ToSlide/node = SubResource("AnimationNodeAnimation_43xwb")
+states/ToSlide/position = Vector2(147.59999, -230.43098)
 states/Turn/node = SubResource("AnimationNodeAnimation_2yium")
 states/Turn/position = Vector2(624.2, -31.2)
-transitions = ["Idle", "Run", SubResource("AnimationNodeStateMachineTransition_5l0kj"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_4ucsn"), "Land", "Idle", SubResource("AnimationNodeStateMachineTransition_kxbkn"), "Turn", "Run", SubResource("AnimationNodeStateMachineTransition_jwonl"), "FromDuck", "Idle", SubResource("AnimationNodeStateMachineTransition_y3bx7"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_ogpvt"), "Idle", "Duck", SubResource("AnimationNodeStateMachineTransition_7je4p"), "Land", "Duck", SubResource("AnimationNodeStateMachineTransition_hunov"), "Run", "Skate", SubResource("AnimationNodeStateMachineTransition_3pwj2"), "Skate", "Run", SubResource("AnimationNodeStateMachineTransition_q4eky")]
-graph_offset = Vector2(-88, -193.831)
+transitions = ["Idle", "Run", SubResource("AnimationNodeStateMachineTransition_5l0kj"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_4ucsn"), "Land", "Idle", SubResource("AnimationNodeStateMachineTransition_kxbkn"), "Turn", "Run", SubResource("AnimationNodeStateMachineTransition_jwonl"), "FromDuck", "Idle", SubResource("AnimationNodeStateMachineTransition_y3bx7"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_ogpvt"), "Idle", "Duck", SubResource("AnimationNodeStateMachineTransition_7je4p"), "Land", "Duck", SubResource("AnimationNodeStateMachineTransition_hunov"), "Run", "Skate", SubResource("AnimationNodeStateMachineTransition_3pwj2"), "Skate", "Run", SubResource("AnimationNodeStateMachineTransition_q4eky"), "ToSlide", "Slide", SubResource("AnimationNodeStateMachineTransition_ywyln"), "Slide", "FromSlide", SubResource("AnimationNodeStateMachineTransition_406y7"), "Duck", "ToSlide", SubResource("AnimationNodeStateMachineTransition_8kgdy"), "FromSlide", "Duck", SubResource("AnimationNodeStateMachineTransition_2q13o")]
+graph_offset = Vector2(-360, -268.831)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jessi"]
 animation = &"Hurt"
@@ -1101,6 +1168,9 @@ animation = &"Fall"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xh5iq"]
 animation = &"Fall_Done"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t5t51"]
+animation = &"FlipToJump"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fatb8"]
 animation = &"Jump"
@@ -1139,19 +1209,25 @@ advance_mode = 2
 advance_mode = 2
 advance_expression = "velocity.y < -0.2f"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6fcbw"]
+switch_mode = 2
+advance_mode = 2
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_fohhu"]
 states/Fall/node = SubResource("AnimationNodeAnimation_5l3k2")
 states/Fall/position = Vector2(441.8, 162.4)
 states/Fall_Done/node = SubResource("AnimationNodeAnimation_xh5iq")
 states/Fall_Done/position = Vector2(488.2, 272)
+states/FlipToJump/node = SubResource("AnimationNodeAnimation_t5t51")
+states/FlipToJump/position = Vector2(240.6, 278.4)
 states/Jump/node = SubResource("AnimationNodeAnimation_fatb8")
 states/Jump/position = Vector2(353.8, 2.39999)
 states/JumpToFall/node = SubResource("AnimationNodeAnimation_vw62l")
 states/JumpToFall/position = Vector2(488.2, 51.2)
 states/ThrowFlip/node = SubResource("AnimationNodeAnimation_p74sp")
 states/ThrowFlip/position = Vector2(587.8, 134.2)
-transitions = ["Jump", "JumpToFall", SubResource("AnimationNodeStateMachineTransition_f5cjg"), "JumpToFall", "Fall", SubResource("AnimationNodeStateMachineTransition_dpq4a"), "Start", "Jump", SubResource("AnimationNodeStateMachineTransition_hdogo"), "Start", "Fall", SubResource("AnimationNodeStateMachineTransition_cgm5l"), "Fall", "Fall_Done", SubResource("AnimationNodeStateMachineTransition_t30y0"), "ThrowFlip", "Fall_Done", SubResource("AnimationNodeStateMachineTransition_cv5xt"), "Fall", "Jump", SubResource("AnimationNodeStateMachineTransition_ii2ou")]
-graph_offset = Vector2(37, -93)
+transitions = ["Jump", "JumpToFall", SubResource("AnimationNodeStateMachineTransition_f5cjg"), "JumpToFall", "Fall", SubResource("AnimationNodeStateMachineTransition_dpq4a"), "Start", "Jump", SubResource("AnimationNodeStateMachineTransition_hdogo"), "Start", "Fall", SubResource("AnimationNodeStateMachineTransition_cgm5l"), "Fall", "Fall_Done", SubResource("AnimationNodeStateMachineTransition_t30y0"), "ThrowFlip", "Fall_Done", SubResource("AnimationNodeStateMachineTransition_cv5xt"), "Fall", "Jump", SubResource("AnimationNodeStateMachineTransition_ii2ou"), "FlipToJump", "Fall", SubResource("AnimationNodeStateMachineTransition_6fcbw")]
+graph_offset = Vector2(-57, -14)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x8bts"]
 animation = &"Orb"
@@ -1214,7 +1290,7 @@ states/Grounded/position = Vector2(439, 105.2)
 states/Hurt/node = SubResource("AnimationNodeAnimation_jessi")
 states/Hurt/position = Vector2(153, 12)
 states/Jump/node = SubResource("AnimationNodeStateMachine_fohhu")
-states/Jump/position = Vector2(428.8, -138.6)
+states/Jump/position = Vector2(429.59998, -138.6)
 states/Orb/node = SubResource("AnimationNodeAnimation_x8bts")
 states/Orb/position = Vector2(266.8, -37.6)
 states/Rope/node = SubResource("AnimationNodeStateMachine_merf2")
@@ -1225,7 +1301,7 @@ states/ThrowSpin/position = Vector2(201, -115)
 states/ToOrb/node = SubResource("AnimationNodeAnimation_t46mf")
 states/ToOrb/position = Vector2(-73.20001, -96.746994)
 transitions = ["Start", "Grounded", SubResource("AnimationNodeStateMachineTransition_dxtdl"), "Grounded", "Jump", SubResource("AnimationNodeStateMachineTransition_jkc50"), "Jump", "Grounded", SubResource("AnimationNodeStateMachineTransition_i7hh2"), "Attack", "Grounded", SubResource("AnimationNodeStateMachineTransition_yvtee"), "ToOrb", "Orb", SubResource("AnimationNodeStateMachineTransition_k2uvo")]
-graph_offset = Vector2(-249, -103.94699)
+graph_offset = Vector2(-186, -185.94699)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sjva5"]
 radius = 6.0
