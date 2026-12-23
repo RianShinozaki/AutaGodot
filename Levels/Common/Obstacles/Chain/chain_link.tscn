@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://noiwouki2uli" path="res://Levels/Common/Obstacles/Chain/chain_link.gd" id="1_3do5u"]
 [ext_resource type="Texture2D" uid="uid://cytvwmp6mvdjl" path="res://Levels/Common/Obstacles/Chain/chain-TC.png" id="1_7rjrv"]
-[ext_resource type="Texture2D" uid="uid://bdcfqg8w7fyoh" path="res://Levels/Common/Obstacles/Chain/chain-TC_HOT.png" id="3_kq4ba"]
-[ext_resource type="Script" uid="uid://cegvcxf36ijhf" path="res://Levels/Common/Obstacles/Chain/chain_assist.gd" id="3_pph3j"]
+[ext_resource type="Texture2D" uid="uid://d14rgf2juu4ef" path="res://Levels/Common/Obstacles/Chain/chain-UNUSABLE.png" id="3_lmnfi"]
 [ext_resource type="Script" uid="uid://dxb5sej52hapf" path="res://Actors/Common/Components/hitbox.gd" id="5_q8ejm"]
 [ext_resource type="AudioStream" uid="uid://dqe4m8lfjhxv5" path="res://Actors/Auta/Audio/Slash-Attack.mp3" id="6_lmnfi"]
 [ext_resource type="Script" uid="uid://3pmq8ed0n1bc" path="res://Actors/Common/Components/hitbox_data.gd" id="6_o70s5"]
@@ -13,7 +12,6 @@ radius = 5.0
 height = 18.0
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kq4ba"]
-blend_mode = 1
 light_mode = 1
 
 [sub_resource type="Resource" id="Resource_lmnfi"]
@@ -35,19 +33,22 @@ height = 22.0
 texture_filter = 1
 script = ExtResource("1_3do5u")
 
-[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1370747705]
-collision_layer = 2
-collision_mask = 2147483649
-gravity_scale = 1.5
-linear_damp = 0.05
-angular_damp = 0.05
-
-[node name="PinJoint2D" type="PinJoint2D" parent="RigidBody2D" unique_id=1611860183]
+[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=1611860183]
 position = Vector2(-6.993822e-07, 0)
 softness = 0.01
 angular_limit_enabled = true
 angular_limit_lower = -3.1415927
 angular_limit_upper = 3.1415927
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1370747705]
+collision_layer = 2
+collision_mask = 2147483649
+mass = 0.05
+gravity_scale = 2.0
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp = 0.02
+angular_damp = 0.05
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=586584912]
 z_index = 1
@@ -62,7 +63,7 @@ texture = ExtResource("1_7rjrv")
 modulate = Color(1, 1, 1, 0)
 material = SubResource("CanvasItemMaterial_kq4ba")
 position = Vector2(0, 8)
-texture = ExtResource("3_kq4ba")
+texture = ExtResource("3_lmnfi")
 
 [node name="Hitbox" type="Area2D" parent="RigidBody2D" unique_id=1896642153]
 collision_layer = 1024
@@ -76,16 +77,15 @@ shape = SubResource("CapsuleShape2D_3do5u")
 disabled = true
 debug_color = Color(0.98266536, 0, 0.3643583, 0.41960785)
 
-[node name="PlayerGrabber" type="Area2D" parent="." unique_id=1140955845]
-position = Vector2(0, 10)
+[node name="PlayerGrabber" type="Area2D" parent="RigidBody2D" unique_id=1140955845]
+position = Vector2(0, 16)
 collision_layer = 0
 collision_mask = 10
 monitorable = false
-script = ExtResource("3_pph3j")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerGrabber" unique_id=1980818502]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D/PlayerGrabber" unique_id=1980818502]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_pph3j")
 debug_color = Color(0.8300291, 0.39395744, 0.0058910116, 0.41960785)
 
-[connection signal="body_entered" from="PlayerGrabber" to="." method="_on_player_grabber_body_entered"]
+[connection signal="body_entered" from="RigidBody2D/PlayerGrabber" to="." method="_on_player_grabber_body_entered"]

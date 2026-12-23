@@ -26,6 +26,8 @@ var speed_lines_visible: bool = false
 
 var flat_color: ColorRect
 
+var lerp_speed: float = 8
+
 func _enter_tree() -> void:
 	instance = self
 	flat_color = $CanvasLayer/FlatColor
@@ -64,7 +66,9 @@ func _physics_process(_delta: float) -> void:
 	if !position_override:
 		var _cs = get_camera_size()
 		get_camera_target()
-		global_position = global_position.lerp(target_position, 8 * _delta)
+		global_position = global_position.lerp(target_position, lerp_speed * _delta)
+		if lerp_speed <= 8:
+			lerp_speed += 16 * _delta
 		if not ignore_boundaries:
 			global_position.x = clamp(global_position.x, x_extents.x + _cs.x/2, x_extents.y - _cs.x/2)
 			global_position.y = clamp(global_position.y, y_extents.x + _cs.y/2, y_extents.y - _cs.y/2)

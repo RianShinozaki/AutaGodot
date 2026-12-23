@@ -16,7 +16,7 @@ func _ready() -> void:
 func attach_to_chain(_chainlink: ChainLink):
 	anchor = _chainlink.anchor
 	attached_link = _chainlink
-	#anchor.make_links_hot()
+	anchor.make_links_hot()
 	if get_parent() != null:
 		get_parent().call_deferred("remove_child", self)
 	attached_link.get_node("RigidBody2D").call_deferred("add_child", self)
@@ -66,7 +66,7 @@ func process_damage(_area):
 
 func _on_death_manager_just_died():
 	anchor.object_attached = null
-	#anchor.make_links_cool()
+	anchor.make_links_cool()
 
 
 func _on_player_detector_body_entered(body):

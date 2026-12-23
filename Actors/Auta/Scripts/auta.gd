@@ -65,7 +65,6 @@ func process_damage(_area):
 		await get_tree().create_timer(1.25).timeout
 		invincible = false
 		$Art.modulate.a = 1
-		
 
 func set_quick_respawn():
 	quick_respawn_pos = global_position

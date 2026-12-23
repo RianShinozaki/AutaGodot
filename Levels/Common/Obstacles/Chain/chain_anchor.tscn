@@ -11,3 +11,6 @@ script = ExtResource("1_q6a5k")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1289301185]
 visible = false
 shape = SubResource("CircleShape2D_2oteb")
+
+[node name="DampedSpringJoint2D" type="DampedSpringJoint2D" parent="." unique_id=828618705]
+stiffness = 16.0

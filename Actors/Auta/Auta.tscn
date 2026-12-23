@@ -295,6 +295,35 @@ tracks/0/keys = {
 "values": [21, 22]
 }
 
+[sub_resource type="Animation" id="Animation_ws1fp"]
+resource_name = "LedgeGrab"
+length = 0.1862
+step = 0.0625
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Art:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.14864433),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [96, 97, 98]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Art:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-1.625, 4.98), Vector2(0, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_dqf4c"]
 resource_name = "Orb"
 length = 0.3
@@ -431,6 +460,18 @@ tracks/9/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Art:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_uqnkr"]
@@ -653,6 +694,7 @@ _data = {
 &"Jump": SubResource("Animation_eap1r"),
 &"JumpToFall": SubResource("Animation_068nl"),
 &"Land": SubResource("Animation_pkp4k"),
+&"LedgeGrab": SubResource("Animation_ws1fp"),
 &"Orb": SubResource("Animation_dqf4c"),
 &"RESET": SubResource("Animation_q4vwf"),
 &"Rope_Idle": SubResource("Animation_uqnkr"),
@@ -1158,7 +1200,7 @@ states/ToSlide/position = Vector2(147.59999, -230.43098)
 states/Turn/node = SubResource("AnimationNodeAnimation_2yium")
 states/Turn/position = Vector2(624.2, -31.2)
 transitions = ["Idle", "Run", SubResource("AnimationNodeStateMachineTransition_5l0kj"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_4ucsn"), "Land", "Idle", SubResource("AnimationNodeStateMachineTransition_kxbkn"), "Turn", "Run", SubResource("AnimationNodeStateMachineTransition_jwonl"), "FromDuck", "Idle", SubResource("AnimationNodeStateMachineTransition_y3bx7"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_ogpvt"), "Idle", "Duck", SubResource("AnimationNodeStateMachineTransition_7je4p"), "Land", "Duck", SubResource("AnimationNodeStateMachineTransition_hunov"), "Run", "Skate", SubResource("AnimationNodeStateMachineTransition_3pwj2"), "Skate", "Run", SubResource("AnimationNodeStateMachineTransition_q4eky"), "ToSlide", "Slide", SubResource("AnimationNodeStateMachineTransition_ywyln"), "Slide", "FromSlide", SubResource("AnimationNodeStateMachineTransition_406y7"), "Duck", "ToSlide", SubResource("AnimationNodeStateMachineTransition_8kgdy"), "FromSlide", "Duck", SubResource("AnimationNodeStateMachineTransition_2q13o")]
-graph_offset = Vector2(-360, -268.831)
+graph_offset = Vector2(-268, -150.831)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jessi"]
 animation = &"Hurt"
@@ -1229,6 +1271,9 @@ states/ThrowFlip/position = Vector2(587.8, 134.2)
 transitions = ["Jump", "JumpToFall", SubResource("AnimationNodeStateMachineTransition_f5cjg"), "JumpToFall", "Fall", SubResource("AnimationNodeStateMachineTransition_dpq4a"), "Start", "Jump", SubResource("AnimationNodeStateMachineTransition_hdogo"), "Start", "Fall", SubResource("AnimationNodeStateMachineTransition_cgm5l"), "Fall", "Fall_Done", SubResource("AnimationNodeStateMachineTransition_t30y0"), "ThrowFlip", "Fall_Done", SubResource("AnimationNodeStateMachineTransition_cv5xt"), "Fall", "Jump", SubResource("AnimationNodeStateMachineTransition_ii2ou"), "FlipToJump", "Fall", SubResource("AnimationNodeStateMachineTransition_6fcbw")]
 graph_offset = Vector2(-57, -14)
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ywyln"]
+animation = &"LedgeGrab"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x8bts"]
 animation = &"Orb"
 
@@ -1279,6 +1324,10 @@ advance_mode = 2
 switch_mode = 2
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7ovd3"]
+switch_mode = 2
+advance_mode = 2
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_abelk"]
 states/Attack/node = SubResource("AnimationNodeStateMachine_t8dxc")
 states/Attack/position = Vector2(614.6, -71.8)
@@ -1286,11 +1335,13 @@ states/Defeat/node = SubResource("AnimationNodeAnimation_merf2")
 states/Defeat/position = Vector2(5.800007, 41.65301)
 states/End/position = Vector2(708, 51.2)
 states/Grounded/node = SubResource("AnimationNodeStateMachine_eg2nn")
-states/Grounded/position = Vector2(439, 105.2)
+states/Grounded/position = Vector2(439.8, 105.2)
 states/Hurt/node = SubResource("AnimationNodeAnimation_jessi")
 states/Hurt/position = Vector2(153, 12)
 states/Jump/node = SubResource("AnimationNodeStateMachine_fohhu")
 states/Jump/position = Vector2(429.59998, -138.6)
+states/LedgeGrab/node = SubResource("AnimationNodeAnimation_ywyln")
+states/LedgeGrab/position = Vector2(540, 175.65302)
 states/Orb/node = SubResource("AnimationNodeAnimation_x8bts")
 states/Orb/position = Vector2(266.8, -37.6)
 states/Rope/node = SubResource("AnimationNodeStateMachine_merf2")
@@ -1300,7 +1351,7 @@ states/ThrowSpin/node = SubResource("AnimationNodeAnimation_li7pu")
 states/ThrowSpin/position = Vector2(201, -115)
 states/ToOrb/node = SubResource("AnimationNodeAnimation_t46mf")
 states/ToOrb/position = Vector2(-73.20001, -96.746994)
-transitions = ["Start", "Grounded", SubResource("AnimationNodeStateMachineTransition_dxtdl"), "Grounded", "Jump", SubResource("AnimationNodeStateMachineTransition_jkc50"), "Jump", "Grounded", SubResource("AnimationNodeStateMachineTransition_i7hh2"), "Attack", "Grounded", SubResource("AnimationNodeStateMachineTransition_yvtee"), "ToOrb", "Orb", SubResource("AnimationNodeStateMachineTransition_k2uvo")]
+transitions = ["Start", "Grounded", SubResource("AnimationNodeStateMachineTransition_dxtdl"), "Grounded", "Jump", SubResource("AnimationNodeStateMachineTransition_jkc50"), "Jump", "Grounded", SubResource("AnimationNodeStateMachineTransition_i7hh2"), "Attack", "Grounded", SubResource("AnimationNodeStateMachineTransition_yvtee"), "ToOrb", "Orb", SubResource("AnimationNodeStateMachineTransition_k2uvo"), "LedgeGrab", "Grounded", SubResource("AnimationNodeStateMachineTransition_7ovd3")]
 graph_offset = Vector2(-186, -185.94699)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sjva5"]
@@ -1368,6 +1419,9 @@ colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 gradient = SubResource("Gradient_s8caf")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_merf2"]
+size = Vector2(10, 17)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_m2fwl"]
 radius = 13.0384
@@ -1603,6 +1657,18 @@ hurtbox = NodePath("../PlayerHurtbox")
 [node name="PlayerDeathManager" type="Node2D" parent="SpecialAttributes" unique_id=1431064292]
 script = ExtResource("34_doylp")
 
+[node name="LedgeClimbDetector" type="Node2D" parent="SpecialAttributes" unique_id=806470342]
+
+[node name="Area2D" type="Area2D" parent="SpecialAttributes/LedgeClimbDetector" unique_id=856374921]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpecialAttributes/LedgeClimbDetector/Area2D" unique_id=935912492]
+position = Vector2(11, -24.5)
+shape = SubResource("RectangleShape2D_merf2")
+
+[node name="RayCast2D" type="RayCast2D" parent="SpecialAttributes/LedgeClimbDetector" unique_id=652180644]
+position = Vector2(16, -27)
+target_position = Vector2(0, 28)
+
 [node name="ActionStates" type="Node2D" parent="." unique_id=470457846]
 
 [node name="NormalState" type="Node2D" parent="ActionStates" unique_id=720044032]
@@ -1681,4 +1747,6 @@ texture = ExtResource("47_gea82")
 
 [node name="ChainClimbState" type="Node2D" parent="ActionStates" unique_id=1553524922]
 script = ExtResource("54_uqnkr")
-swing_influence = 500.0
+swing_influence = 300.0
+boosted_swing_influence = 250.0
+swing_frame_range = Vector2i(64, 71)

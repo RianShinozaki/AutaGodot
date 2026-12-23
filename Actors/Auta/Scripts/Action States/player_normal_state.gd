@@ -11,6 +11,9 @@ var can_short_hop: bool
 
 @export var jump_sound: AudioStream
 @export var land_sound: AudioStream
+@onready var ledge_grab_area: Area2D = $"../../SpecialAttributes/LedgeClimbDetector/Area2D"
+@onready var ledge_grab_ray: RayCast2D = $"../../SpecialAttributes/LedgeClimbDetector/RayCast2D"
+@onready var ledge_grab_pivot: Node2D = $"../../SpecialAttributes/LedgeClimbDetector"
 
 var coyote_time_max: float = 0.07
 var coyote_time: float = 0.07
@@ -33,7 +36,7 @@ func _start() -> void:
 	entity.get_node("EnvironmentBox").position = mov_param.collision_shape_position
 	can_short_hop = false
 	
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	super._process(delta)
 	
 	if entity.is_on_floor():
@@ -78,6 +81,20 @@ func _process(delta: float) -> void:
 	entity.gravity = jmp_param.get_gravity(entity, jmp_param.short_hop_gravity_scale if _do_short_hop else 1.0)
 	entity.velocity.y = min(entity.velocity.y, jmp_param.max_falling_speed)
 	
+	#Ledge Grab
+	if abs(hor) > 0.25:
+		ledge_grab_pivot.scale.x = sign(hor)
+		if anim.get("parameters/playback").get_current_node() != "LedgeGrab":
+			if entity.is_on_wall() and entity.velocity.y >= -40:
+				if not ledge_grab_area.has_overlapping_bodies():
+					if ledge_grab_ray.is_colliding():
+						GameCamera.instance.lerp_speed = 3
+						entity.get_node("Art").flip_h = entity.velocity.x < 0
+						entity.global_position = ledge_grab_ray.get_collision_point() + Vector2(-6 * ledge_grab_pivot.scale.x, -10)
+						anim.get("parameters/playback").start("LedgeGrab", true)
+						await get_tree().process_frame
+						entity.velocity.y = 0
+										
 	if entity.is_on_floor(): 
 		entity.get_node("Art/AfterImageGenerator").call("stop_afterimages")
 		if inp.input_direction.y > 0.3:

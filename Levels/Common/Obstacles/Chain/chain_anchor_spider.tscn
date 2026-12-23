@@ -15,3 +15,6 @@ visible = false
 shape = SubResource("CircleShape2D_2oteb")
 
 [node name="SpiderOnChain" parent="." unique_id=224113115 instance=ExtResource("2_m06o6")]
+
+[node name="DampedSpringJoint2D" type="DampedSpringJoint2D" parent="." unique_id=322347501]
+stiffness = 16.0

@@ -8,13 +8,17 @@ signal player_detached
 var chain_index: int = 0
 
 @onready var hot_sprite = $RigidBody2D/Hot
-@onready var player_grabber = $PlayerGrabber/CollisionShape2D
+@onready var player_grabber = $RigidBody2D/PlayerGrabber/CollisionShape2D
 @onready var hitbox = $RigidBody2D/Hitbox/CollisionShape2D
 var hot: bool = false
 const default_weight = 1
+const grabbed_weight = 1
 
 var spider_on_chain = preload("res://Actors/Enemies/SpiderDrone/spider_on_chain.tscn")
 
+func _ready():
+	$RigidBody2D.mass = default_weight
+	
 func _on_player_grabber_body_entered(body):
 	if not active: return
 	
@@ -34,14 +38,14 @@ func _on_player_grabber_body_entered(body):
 	
 func deactivate():
 	active = false
-	$PlayerGrabber/CollisionShape2D.set_deferred("disabled", true)
+	player_grabber.set_deferred("disabled", true)
 	
 func activate():
 	active = true
-	$PlayerGrabber/CollisionShape2D.set_deferred("disabled", false)
+	player_grabber.set_deferred("disabled", false)
 
 func vector_to_anchor() -> Vector2:
-	return anchor.global_position - global_position
+	return anchor.global_position - $RigidBody2D.global_position
 	
 func player_just_detached():
 	emit_signal("player_detached")
@@ -69,11 +73,11 @@ func return_default_mass():
 func become_hot():
 	hot = true
 	player_grabber.set_deferred("disabled", true)
-	hitbox.set_deferred("disabled", false)
+	#hitbox.set_deferred("disabled", false)
 	get_tree().create_tween().tween_property(hot_sprite, "modulate", Color(1, 1, 1, 1), 0.5)
 
 func become_cool():
 	hot = false
 	player_grabber.set_deferred("disabled", false)
-	hitbox.set_deferred("disabled", true)
+	#hitbox.set_deferred("disabled", true)
 	get_tree().create_tween().tween_property(hot_sprite, "modulate", Color(1, 1, 1, 0), 0.5)

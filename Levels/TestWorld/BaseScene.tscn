@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://bfw1q1np4dyk8"]
+
+[ext_resource type="Script" uid="uid://dql0e6xd5vhy7" path="res://Levels/Common/gameworld.gd" id="1_u8g35"]
+[ext_resource type="PackedScene" uid="uid://db8l7ltwxxsjp" path="res://Levels/Common/game_system.tscn" id="2_j6v7p"]
+[ext_resource type="Texture2D" uid="uid://bg4qkqt7tehfr" path="res://Actors/Auta/Images/AutaSprites.png" id="3_r71qt"]
+[ext_resource type="Script" uid="uid://brq7j3rrreit1" path="res://Effects/sprite_dupe.gd" id="4_sg360"]
+[ext_resource type="TileSet" uid="uid://ct8lub327y6bw" path="res://Levels/TransmissionCenter/Tiles/transmission_center_tileset.res" id="5_vy6qg"]
+[ext_resource type="PackedScene" uid="uid://ctr84t408tdtr" path="res://Levels/Common/Triggers/CamRegion.tscn" id="6_ih8nm"]
+[ext_resource type="PackedScene" uid="uid://c4qvyi42w0qvy" path="res://Actors/Auta/Auta.tscn" id="7_mlvut"]
+[ext_resource type="Script" uid="uid://br2b6xtvlmnr4" path="res://Actors/Common/Action States/parameter_set.gd" id="8_fqxjg"]
+[ext_resource type="Resource" uid="uid://b8xakgch0m1lu" path="res://Actors/Auta/Scripts/Parameter Resources/constellation_parameters.tres" id="9_iyntm"]
+[ext_resource type="Resource" uid="uid://c1104baue8t8u" path="res://Actors/Auta/Scripts/Parameter Resources/auta_duck_parameters.tres" id="10_xg5qx"]
+[ext_resource type="Script" uid="uid://d4bnhxqktpcel" path="res://Actors/Auta/Scripts/Parameter Scripts/player_hurt_parameters.gd" id="11_kw7bt"]
+[ext_resource type="Resource" uid="uid://dds83antj5nu5" path="res://Actors/Auta/Scripts/Parameter Resources/auta_jump_parameters.tres" id="12_ayosp"]
+[ext_resource type="Resource" uid="uid://b6nf7ajycjq30" path="res://Actors/Auta/Scripts/Parameter Resources/auta_movement_parameters.tres" id="13_x81w8"]
+[ext_resource type="Resource" uid="uid://bb7h2qh4ngy0n" path="res://Actors/Auta/Scripts/Parameter Resources/auta_orb_parameters.tres" id="14_cdgnd"]
+[ext_resource type="Resource" uid="uid://raaf2alewgfp" path="res://Actors/Auta/Scripts/Parameter Resources/auta_speed_parameters.tres" id="15_xrue8"]
+[ext_resource type="Resource" uid="uid://dbyduxe5qrotl" path="res://Actors/Auta/Scripts/Parameter Resources/auta_throw_parameters.tres" id="16_jg5gg"]
+[ext_resource type="Shader" uid="uid://jyamploxvf4y" path="res://Actors/Common/Shaders/2D-Default.gdshader" id="17_s3njv"]
+
+[sub_resource type="Environment" id="Environment_02j3j"]
+background_mode = 3
+background_canvas_max_layer = 1
+tonemap_white = 0.82
+glow_enabled = true
+glow_levels/4 = 2.0
+glow_levels/6 = 3.5
+glow_levels/7 = 2.05
+glow_normalized = true
+glow_intensity = 2.9
+glow_strength = 0.86
+glow_bloom = 0.22
+adjustment_enabled = true
+adjustment_saturation = 1.24
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_334my"]
+light_mode = 1
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ll8xe"]
+size = Vector2(500, 500)
+
+[sub_resource type="Resource" id="Resource_6nc3w"]
+resource_local_to_scene = true
+script = ExtResource("11_kw7bt")
+recovery_time = 0.25
+recovery_min_speed = 80.0
+invincibility_time = 1.0
+metadata/_custom_type_script = "uid://d4bnhxqktpcel"
+
+[sub_resource type="Gradient" id="Gradient_abelk"]
+colors = PackedColorArray(0, 0, 0, 1, 0.6, 0.6, 0.6, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_vtldl"]
+gradient = SubResource("Gradient_abelk")
+width = 4
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4m6ou"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fjpwp"]
+resource_local_to_scene = true
+shader = ExtResource("17_s3njv")
+shader_parameter/LightGradient = SubResource("GradientTexture1D_vtldl")
+shader_parameter/emission_map = SubResource("CompressedTexture2D_4m6ou")
+shader_parameter/emission_strength = 0.0
+shader_parameter/outline_color_left = Color(1, 0, 1, 1)
+shader_parameter/outline_color_right = Color(0, 1, 1, 1)
+shader_parameter/outline_color_stun = Color(0, 0, 0, 1)
+shader_parameter/stunFX = 0.0
+
+[node name="GameWorld" type="CanvasModulate" unique_id=780061894]
+process_priority = -10
+texture_filter = 1
+script = ExtResource("1_u8g35")
+level = "TransmissionCenter"
+bgm_volume = 0.5
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1142520488]
+environment = SubResource("Environment_02j3j")
+
+[node name="GameSystem" parent="." unique_id=1502683367 instance=ExtResource("2_j6v7p")]
+
+[node name="Cam" parent="GameSystem" index="1" unique_id=1204299270]
+position = Vector2(0, 0)
+
+[node name="Camera2D" parent="GameSystem/Cam" index="0" unique_id=1173792142]
+zoom = Vector2(3, 3)
+
+[node name="SubViewport" type="SubViewport" parent="GameSystem/Cam/Camera2D" index="3" unique_id=1648602277 groups=["Reflection"]]
+transparent_bg = true
+canvas_cull_mask = 4293919775
+size = Vector2i(384, 216)
+
+[node name="CrystalReflectCutscene" type="Sprite2D" parent="GameSystem/Cam/Camera2D/SubViewport" unique_id=917429188]
+process_priority = 4
+process_physics_priority = 4
+modulate = Color(0.5200924, 0.71915156, 0.80622286, 1)
+position = Vector2(201.806, 96.55301)
+scale = Vector2(1.505, 1.505)
+texture = ExtResource("3_r71qt")
+hframes = 12
+vframes = 15
+frame = 76
+
+[node name="SpriteDupe" type="Sprite2D" parent="GameSystem/Cam/Camera2D/SubViewport" unique_id=130089690 node_paths=PackedStringArray("target")]
+process_priority = 4
+process_physics_priority = 4
+visible = false
+modulate = Color(0.41522127, 0.5998025, 0.6696337, 1)
+z_index = 10
+position = Vector2(100, 100)
+scale = Vector2(1.08, 1.08)
+texture = ExtResource("3_r71qt")
+hframes = 12
+vframes = 15
+script = ExtResource("4_sg360")
+target = NodePath("../../../../../Entities/Auta/Art")
+active = true
+stick_to_cam = true
+stick_offset = Vector2(6.79, -0.97)
+
+[node name="Blackout" type="Sprite2D" parent="GameSystem/Cam/Camera2D" index="4" unique_id=2070771091]
+visible = false
+modulate = Color(0, 0, 0, 1)
+z_index = 100
+material = SubResource("CanvasItemMaterial_334my")
+texture = SubResource("PlaceholderTexture2D_ll8xe")
+
+[node name="Tiles" type="Node2D" parent="." unique_id=1917925304]
+
+[node name="Layer1" type="TileMapLayer" parent="Tiles" unique_id=1793431320]
+tile_set = ExtResource("5_vy6qg")
+
+[node name="Regions" type="Node2D" parent="." unique_id=1706877235]
+
+[node name="FirstChamber" type="Node2D" parent="Regions" unique_id=1529057591]
+
+[node name="CamRegion" parent="Regions/FirstChamber" unique_id=1814409989 instance=ExtResource("6_ih8nm")]
+scale = Vector2(2, 1)
+
+[node name="Entities" type="Node2D" parent="." unique_id=1487690797]
+texture_filter = 1
+position = Vector2(1, 0)
+
+[node name="Auta" parent="Entities" unique_id=248982637 instance=ExtResource("7_mlvut")]
+visibility_layer = 1025
+rotation = -0.0025780518
+unlocked_orb = true
+parameters = Dictionary[String, ExtResource("8_fqxjg")]({
+"constellation": ExtResource("9_iyntm"),
+"duck": ExtResource("10_xg5qx"),
+"hurt": SubResource("Resource_6nc3w"),
+"jump": ExtResource("12_ayosp"),
+"movement": ExtResource("13_x81w8"),
+"orb": ExtResource("14_cdgnd"),
+"speed": ExtResource("15_xrue8"),
+"throw": ExtResource("16_jg5gg")
+})
+
+[node name="Art" parent="Entities/Auta" index="0" unique_id=177438306]
+material = SubResource("ShaderMaterial_fjpwp")
+
+[node name="PointLight" parent="Entities/Auta/SpecialAttributes" parent_id_path=PackedInt32Array(248982637, 1935623650) index="4" unique_id=2040756063]
+position = Vector2(9, 8)
+
+[editable path="GameSystem"]
+[editable path="GameSystem/Cam"]
+[editable path="Entities/Auta"]

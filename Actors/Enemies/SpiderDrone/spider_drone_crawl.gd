@@ -11,7 +11,7 @@ func _ready():
 	super._ready()
 	param = entity.parameters["normal"]
 
-func _process(delta):
+func _physics_process(delta):
 	if not active: return
 	
 	if entity.is_on_floor():
@@ -34,7 +34,7 @@ func _process(delta):
 		forward_cast.target_position.x = -12.0
 		forward_cast.position.y = 0
 		grounded_buffer -= delta
-		if forward_cast.is_colliding():
+		if forward_cast.is_colliding() and grounded_buffer <= 0:
 			entity.global_position = forward_cast.get_collision_point()
 			entity.up_direction = forward_cast.get_collision_normal()
 			entity.gravity_direction = -entity.up_direction

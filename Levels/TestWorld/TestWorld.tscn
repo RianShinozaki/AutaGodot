@@ -1,0 +1,182 @@
+[gd_scene format=4 uid="uid://dmwl6gamuah2q"]
+
+[ext_resource type="Script" uid="uid://dql0e6xd5vhy7" path="res://Levels/Common/gameworld.gd" id="1_ln6nb"]
+[ext_resource type="PackedScene" uid="uid://db8l7ltwxxsjp" path="res://Levels/Common/game_system.tscn" id="3_6y7rk"]
+[ext_resource type="Texture2D" uid="uid://bg4qkqt7tehfr" path="res://Actors/Auta/Images/AutaSprites.png" id="4_qc36j"]
+[ext_resource type="Script" uid="uid://brq7j3rrreit1" path="res://Effects/sprite_dupe.gd" id="5_ub4ws"]
+[ext_resource type="TileSet" uid="uid://ct8lub327y6bw" path="res://Levels/TransmissionCenter/Tiles/transmission_center_tileset.res" id="7_v7ynw"]
+[ext_resource type="PackedScene" uid="uid://ctr84t408tdtr" path="res://Levels/Common/Triggers/CamRegion.tscn" id="10_pjt13"]
+[ext_resource type="PackedScene" uid="uid://bd7isicbs2n0w" path="res://Levels/Common/Obstacles/Chain/chain_anchor.tscn" id="14_43arr"]
+[ext_resource type="Shader" uid="uid://jyamploxvf4y" path="res://Actors/Common/Shaders/2D-Default.gdshader" id="31_ucjqc"]
+[ext_resource type="PackedScene" uid="uid://c4qvyi42w0qvy" path="res://Actors/Auta/Auta.tscn" id="77_pguho"]
+[ext_resource type="Script" uid="uid://br2b6xtvlmnr4" path="res://Actors/Common/Action States/parameter_set.gd" id="78_w4gx7"]
+[ext_resource type="Resource" uid="uid://b8xakgch0m1lu" path="res://Actors/Auta/Scripts/Parameter Resources/constellation_parameters.tres" id="79_y4m3m"]
+[ext_resource type="Resource" uid="uid://c1104baue8t8u" path="res://Actors/Auta/Scripts/Parameter Resources/auta_duck_parameters.tres" id="80_apr0l"]
+[ext_resource type="Script" uid="uid://d4bnhxqktpcel" path="res://Actors/Auta/Scripts/Parameter Scripts/player_hurt_parameters.gd" id="81_u24wc"]
+[ext_resource type="Resource" uid="uid://dds83antj5nu5" path="res://Actors/Auta/Scripts/Parameter Resources/auta_jump_parameters.tres" id="82_1tma0"]
+[ext_resource type="Resource" uid="uid://b6nf7ajycjq30" path="res://Actors/Auta/Scripts/Parameter Resources/auta_movement_parameters.tres" id="83_lsxsm"]
+[ext_resource type="Resource" uid="uid://bb7h2qh4ngy0n" path="res://Actors/Auta/Scripts/Parameter Resources/auta_orb_parameters.tres" id="84_ivhm0"]
+[ext_resource type="Resource" uid="uid://raaf2alewgfp" path="res://Actors/Auta/Scripts/Parameter Resources/auta_speed_parameters.tres" id="85_i5a2i"]
+[ext_resource type="Resource" uid="uid://dbyduxe5qrotl" path="res://Actors/Auta/Scripts/Parameter Resources/auta_throw_parameters.tres" id="86_y5m2s"]
+
+[sub_resource type="Environment" id="Environment_02j3j"]
+background_mode = 3
+background_canvas_max_layer = 1
+tonemap_white = 0.82
+glow_enabled = true
+glow_levels/4 = 2.0
+glow_levels/6 = 3.5
+glow_levels/7 = 2.05
+glow_normalized = true
+glow_intensity = 2.9
+glow_strength = 0.86
+glow_bloom = 0.22
+adjustment_enabled = true
+adjustment_saturation = 1.24
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_334my"]
+light_mode = 1
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ll8xe"]
+size = Vector2(500, 500)
+
+[sub_resource type="Resource" id="Resource_5m08b"]
+resource_local_to_scene = true
+script = ExtResource("81_u24wc")
+recovery_time = 0.25
+recovery_min_speed = 80.0
+invincibility_time = 1.0
+metadata/_custom_type_script = "uid://d4bnhxqktpcel"
+
+[sub_resource type="Gradient" id="Gradient_abelk"]
+colors = PackedColorArray(0, 0, 0, 1, 0.6, 0.6, 0.6, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_vtldl"]
+gradient = SubResource("Gradient_abelk")
+width = 4
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4m6ou"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6nc3w"]
+resource_local_to_scene = true
+shader = ExtResource("31_ucjqc")
+shader_parameter/LightGradient = SubResource("GradientTexture1D_vtldl")
+shader_parameter/emission_map = SubResource("CompressedTexture2D_4m6ou")
+shader_parameter/emission_strength = 0.0
+shader_parameter/outline_color_left = Color(1, 0, 1, 1)
+shader_parameter/outline_color_right = Color(0, 1, 1, 1)
+shader_parameter/outline_color_stun = Color(0, 0, 0, 1)
+shader_parameter/stunFX = 0.0
+
+[node name="GameWorld" type="CanvasModulate" unique_id=780061894]
+process_priority = -10
+texture_filter = 1
+script = ExtResource("1_ln6nb")
+level = "TransmissionCenter"
+bgm_volume = 0.5
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1142520488]
+environment = SubResource("Environment_02j3j")
+
+[node name="GameSystem" parent="." unique_id=1502683367 instance=ExtResource("3_6y7rk")]
+
+[node name="Cam" parent="GameSystem" index="1" unique_id=1204299270]
+position = Vector2(0, 0)
+
+[node name="Camera2D" parent="GameSystem/Cam" index="0" unique_id=1173792142]
+zoom = Vector2(3, 3)
+
+[node name="SubViewport" type="SubViewport" parent="GameSystem/Cam/Camera2D" index="3" unique_id=1648602277 groups=["Reflection"]]
+transparent_bg = true
+canvas_cull_mask = 4293919775
+size = Vector2i(384, 216)
+
+[node name="CrystalReflectCutscene" type="Sprite2D" parent="GameSystem/Cam/Camera2D/SubViewport" unique_id=917429188]
+process_priority = 4
+process_physics_priority = 4
+modulate = Color(0.5200924, 0.71915156, 0.80622286, 1)
+position = Vector2(201.806, 96.55301)
+scale = Vector2(1.505, 1.505)
+texture = ExtResource("4_qc36j")
+hframes = 12
+vframes = 15
+frame = 76
+
+[node name="SpriteDupe" type="Sprite2D" parent="GameSystem/Cam/Camera2D/SubViewport" unique_id=130089690 node_paths=PackedStringArray("target")]
+process_priority = 4
+process_physics_priority = 4
+visible = false
+modulate = Color(0.41522127, 0.5998025, 0.6696337, 1)
+z_index = 10
+position = Vector2(100, 100)
+scale = Vector2(1.08, 1.08)
+texture = ExtResource("4_qc36j")
+hframes = 12
+vframes = 15
+script = ExtResource("5_ub4ws")
+target = NodePath("../../../../../Entities/Auta/Art")
+active = true
+stick_to_cam = true
+stick_offset = Vector2(6.79, -0.97)
+
+[node name="Blackout" type="Sprite2D" parent="GameSystem/Cam/Camera2D" index="4" unique_id=2070771091]
+visible = false
+modulate = Color(0, 0, 0, 1)
+z_index = 100
+material = SubResource("CanvasItemMaterial_334my")
+texture = SubResource("PlaceholderTexture2D_ll8xe")
+
+[node name="Tiles" type="Node2D" parent="." unique_id=1917925304]
+
+[node name="Layer1" type="TileMapLayer" parent="Tiles" unique_id=1793431320]
+tile_map_data = PackedByteArray("AAD6/wIAAAACAAoAAAD6/wMAAAACAAsAAAD7/wIAAAADAAoAAAD7/wMAAAADAAsAAAD8/wIAAAAEAAoAAAD8/wMAAAAEAAsAAAD9/wIAAAAFAAoAAAD9/wMAAAAFAAsAAAD+/wIAAAACAAoAAAD+/wMAAAACAAsAAAD//wIAAAADAAoAAAD//wMAAAADAAsAAAAAAAIAAAAEAAoAAAAAAAMAAAAEAAsAAAABAAIAAAAFAAoAAAABAAMAAAAFAAsAAAACAAIAAAACAAoAAAACAAMAAAACAAsAAAADAAIAAAADAAoAAAADAAMAAAADAAsAAAAEAAIAAAAEAAoAAAAEAAMAAAAEAAsAAAAFAAIAAAAFAAoAAAAFAAMAAAAFAAsAAAAGAAIAAAACAAoAAAAGAAMAAAACAAsAAAAHAAIAAAADAAoAAAAHAAMAAAADAAsAAAAIAAIAAAAEAAoAAAAIAAMAAAAEAAsAAAAJAAIAAAAFAAoAAAAJAAMAAAAFAAsAAAD2/wIAAAACAAoAAAD2/wMAAAACAAsAAAD3/wIAAAADAAoAAAD3/wMAAAADAAsAAAD4/wIAAAAEAAoAAAD4/wMAAAAEAAsAAAD5/wIAAAAFAAoAAAD5/wMAAAAFAAsAAADy/wIAAAACAAoAAADy/wMAAAACAAsAAADz/wIAAAADAAoAAADz/wMAAAADAAsAAAD0/wIAAAAEAAoAAAD0/wMAAAAEAAsAAAD1/wIAAAAFAAoAAAD1/wMAAAAFAAsAAAAKAAIAAAACAAoAAAAKAAMAAAACAAsAAAALAAIAAAADAAoAAAALAAMAAAADAAsAAAAMAAIAAAAEAAoAAAAMAAMAAAAEAAsAAAANAAIAAAAFAAoAAAANAAMAAAAFAAsAAAAOAAIAAAACAAoAAAAOAAMAAAACAAsAAAAPAAIAAAADAAoAAAAPAAMAAAADAAsAAAAQAAIAAAAEAAoAAAAQAAMAAAAEAAsAAAARAAIAAAAFAAoAAAARAAMAAAAFAAsAAAAEAPb/AAACAAoAAAAEAPf/AAACAAsAAAAFAPb/AAADAAoAAAAFAPf/AAADAAsAAAAGAPb/AAAEAAoAAAAGAPf/AAAEAAsAAAAHAPb/AAAFAAoAAAAHAPf/AAAFAAsAAAASAAIAAAACAAoAAAASAAMAAAACAAsAAAATAAIAAAADAAoAAAATAAMAAAADAAsAAAAUAAIAAAAEAAoAAAAUAAMAAAAEAAsAAAAVAAIAAAAFAAoAAAAVAAMAAAAFAAsAAAAWAAIAAAACAAoAAAAWAAMAAAACAAsAAAAXAAIAAAADAAoAAAAXAAMAAAADAAsAAAAYAAIAAAAEAAoAAAAYAAMAAAAEAAsAAAAZAAIAAAAFAAoAAAAZAAMAAAAFAAsAAAAaAAIAAAACAAoAAAAaAAMAAAACAAsAAAAbAAIAAAADAAoAAAAbAAMAAAADAAsAAAAcAAIAAAAEAAoAAAAcAAMAAAAEAAsAAAAdAAIAAAAFAAoAAAAdAAMAAAAFAAsAAAD4//j/AAACAAoAAAD4//n/AAACAAsAAAD5//j/AAADAAoAAAD5//n/AAADAAsAAAD6//j/AAAEAAoAAAD6//n/AAAEAAsAAAD7//j/AAAFAAoAAAD7//n/AAAFAAsAAADu/wIAAAACAAoAAADu/wMAAAACAAsAAADv/wIAAAADAAoAAADv/wMAAAADAAsAAADw/wIAAAAEAAoAAADw/wMAAAAEAAsAAADx/wIAAAAFAAoAAADx/wMAAAAFAAsAAADq/wIAAAACAAoAAADq/wMAAAACAAsAAADr/wIAAAADAAoAAADr/wMAAAADAAsAAADs/wIAAAAEAAoAAADs/wMAAAAEAAsAAADt/wIAAAAFAAoAAADt/wMAAAAFAAsAAAAQAPL/AAACAAoAAAAQAPP/AAACAAsAAAARAPL/AAADAAoAAAARAPP/AAADAAsAAAASAPL/AAAEAAoAAAASAPP/AAAEAAsAAAATAPL/AAAFAAoAAAATAPP/AAAFAAsAAADt//3/AAAAAAgAAADm/wIAAAACAAoAAADm/wMAAAACAAsAAADn/wIAAAADAAoAAADn/wMAAAADAAsAAADo/wIAAAAEAAoAAADo/wMAAAAEAAsAAADp/wIAAAAFAAoAAADp/wMAAAAFAAsAAADi/wIAAAACAAoAAADi/wMAAAACAAsAAADj/wIAAAADAAoAAADj/wMAAAADAAsAAADk/wIAAAAEAAoAAADk/wMAAAAEAAsAAADl/wIAAAAFAAoAAADl/wMAAAAFAAsAAADs//3/AAAAAAgAAADs//7/AAAAAAgAAADs////AAAAAAgAAADs/wAAAAAAAAgAAADs/wEAAAAAAAgAAADt/wEAAAAAAAgAAADt/wAAAAAAAAgAAADt////AAAAAAgAAADt//7/AAAAAAgAAADn//v/AAAAAAgAAADn//r/AAAAAAgAAADn//n/AAAAAAgAAADm//n/AAAAAAgAAADl//n/AAAAAAgAAADk//n/AAAAAAgAAADk//r/AAAAAAgAAADk//v/AAAAAAgAAADl//v/AAAAAAgAAADm//v/AAAAAAgAAADm//r/AAAAAAgAAADl//r/AAAAAAgAAADk//z/AAAAAAgAAADl//z/AAAAAAgAAADm//z/AAAAAAgAAADn//z/AAAAAAgAAADj//n/AAAAAAgAAADi//n/AAAAAAgAAADh//n/AAAAAAgAAADg//n/AAAAAAgAAADg//j/AAAAAAgAAADh//j/AAAAAAgAAADi//j/AAAAAAgAAADj//j/AAAAAAgAAADj//r/AAAAAAgAAADj//v/AAAAAAgAAADj//z/AAAAAAgAAADi//z/AAAAAAgAAADh//z/AAAAAAgAAADg//z/AAAAAAgAAADg//v/AAAAAAgAAADg//r/AAAAAAgAAADh//r/AAAAAAgAAADi//r/AAAAAAgAAADi//v/AAAAAAgAAADh//v/AAAAAAgAAADs//X/AAAAAAgAAADs//T/AAAAAAgAAADt//T/AAAAAAgAAADt//X/AAAAAAgAAADu/wAAAAAAAAgAAADu////AAAAAAgAAADu//7/AAAAAAgAAADv////AAAAAAgAAADv/wAAAAAAAAgAAADv/wEAAAAAAAgAAADu/wEAAAAAAAgAAADv//7/AAAAAAgAAADw/wAAAAAAAAgAAADw////AAAAAAgAAADx////AAAAAAgAAADx/wAAAAAAAAgAAADx/wEAAAAAAAgAAADw/wEAAAAAAAgAAADy/wEAAAAAAAgAAADy/wAAAAAAAAgAAADz/wAAAAAAAAgAAADz/wEAAAAAAAgAAADr//z/AAAAAAgAAADq//v/AAAAAAgAAADp//r/AAAAAAgAAADo//n/AAAAAAgAAADo//r/AAAAAAgAAADo//v/AAAAAAgAAADp//v/AAAAAAgAAADp//z/AAAAAAgAAADq//z/AAAAAAgAAADo//z/AAAAAAgAAAA=")
+tile_set = ExtResource("7_v7ynw")
+
+[node name="Regions" type="Node2D" parent="." unique_id=1706877235]
+
+[node name="FirstChamber" type="Node2D" parent="Regions" unique_id=1529057591]
+
+[node name="CamRegion" parent="Regions/FirstChamber" unique_id=1814409989 instance=ExtResource("10_pjt13")]
+position = Vector2(-768, -440)
+scale = Vector2(4, 4)
+zoom = 3
+
+[node name="Anchor" parent="Regions/FirstChamber" unique_id=1835664497 instance=ExtResource("14_43arr")]
+position = Vector2(-96, -88)
+
+[node name="Anchor2" parent="Regions/FirstChamber" unique_id=940536118 instance=ExtResource("14_43arr")]
+position = Vector2(96, -120)
+length = 7
+
+[node name="Anchor3" parent="Regions/FirstChamber" unique_id=49142325 instance=ExtResource("14_43arr")]
+position = Vector2(288, -184)
+length = 10
+
+[node name="Entities" type="Node2D" parent="." unique_id=1487690797]
+texture_filter = 1
+position = Vector2(1, 0)
+
+[node name="Auta" parent="Entities" unique_id=248982637 instance=ExtResource("77_pguho")]
+visibility_layer = 1025
+rotation = -0.0025780518
+unlocked_orb = true
+parameters = Dictionary[String, ExtResource("78_w4gx7")]({
+"constellation": ExtResource("79_y4m3m"),
+"duck": ExtResource("80_apr0l"),
+"hurt": SubResource("Resource_5m08b"),
+"jump": ExtResource("82_1tma0"),
+"movement": ExtResource("83_lsxsm"),
+"orb": ExtResource("84_ivhm0"),
+"speed": ExtResource("85_i5a2i"),
+"throw": ExtResource("86_y5m2s")
+})
+
+[node name="Art" parent="Entities/Auta" index="0" unique_id=177438306]
+material = SubResource("ShaderMaterial_6nc3w")
+
+[node name="PointLight" parent="Entities/Auta/SpecialAttributes" parent_id_path=PackedInt32Array(248982637, 1935623650) index="4" unique_id=2040756063]
+position = Vector2(9, 8)
+
+[editable path="GameSystem"]
+[editable path="GameSystem/Cam"]
+[editable path="Entities/Auta"]

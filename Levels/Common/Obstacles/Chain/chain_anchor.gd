@@ -9,7 +9,10 @@ var last_link: ChainLink
 var activation_lock: bool = false
 @export var object_attached: Node2D
 
+@onready var spring_joint = $DampedSpringJoint2D
+
 signal links_established
+signal chain_collision(body: Node2D)
 
 func _ready():
 	var _new_link: ChainLink
@@ -24,11 +27,12 @@ func _ready():
 		_new_link.chain_index = i
 		_new_link.player_attached.connect(on_player_attached)
 		_new_link.player_detached.connect(on_player_detached)
+		_new_link.get_node("RigidBody2D").body_entered.connect(on_link_collision)
 		
 		add_child(_new_link)
 		_new_link.position = Vector2(0, 16 * i)
 		
-		_pin_joint = _new_link.get_node("RigidBody2D/PinJoint2D")
+		_pin_joint = _new_link.get_node("PinJoint2D")
 		_pin_joint.node_a = _pin_joint.get_path_to(_previous_joint)
 		_pin_joint.node_b = _pin_joint.get_path_to(_new_link.get_node("RigidBody2D"))
 		_previous_joint = _new_link.get_node("RigidBody2D")
@@ -37,6 +41,13 @@ func _ready():
 	
 	last_link = _new_link
 	_pin_joint.bias = 0.8
+	
+	spring_joint.rest_length = 16 * length - 2
+	spring_joint.length = 16 * length + 4
+	
+	spring_joint.node_a = self.get_path()
+	spring_joint.node_b = last_link.get_node("RigidBody2D").get_path()
+	
 	
 	emit_signal("links_established")
 	
@@ -88,3 +99,7 @@ func get_link(_index: int) -> ChainLink:
 		return null
 	else:
 		return chain_link_instances[_index]
+	
+func on_link_collision(body: Node2D):
+	print("chain collision")
+	emit_signal("chain_collision", body)
