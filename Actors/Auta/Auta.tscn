@@ -647,7 +647,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_doylp"]
 resource_name = "To_Rope"
-length = 0.3332
+length = 0.2499
 step = 0.0833
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -656,10 +656,10 @@ tracks/0/path = NodePath("Art:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.083333336, 0.16666666),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [90, 91, 92, 93]
+"values": [91, 92, 93]
 }
 
 [sub_resource type="Animation" id="Animation_2r0hl"]
@@ -1003,6 +1003,99 @@ _data = {
 &"UpAirKick": SubResource("Animation_pwwud")
 }
 
+[sub_resource type="Animation" id="Animation_2q13o"]
+resource_name = "RopeSwingFromLeft"
+length = 0.2499
+step = 0.0833
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Art:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [65, 66, 67]
+}
+
+[sub_resource type="Animation" id="Animation_406y7"]
+resource_name = "RopeSwingFromRight"
+length = 0.2499
+step = 0.0833
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Art:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [70, 69, 68]
+}
+
+[sub_resource type="Animation" id="Animation_8kgdy"]
+resource_name = "RopeSwingLeft"
+length = 0.3332
+step = 0.0833
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Art:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [67, 66, 65, 64]
+}
+
+[sub_resource type="Animation" id="Animation_43xwb"]
+length = 0.0833
+step = 0.0833
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Art:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [67]
+}
+
+[sub_resource type="Animation" id="Animation_ywyln"]
+resource_name = "RopeSwingRight"
+length = 0.3332
+step = 0.0833
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Art:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [68, 69, 70, 71]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ywyln"]
+_data = {
+&"RopeSwingFromLeft": SubResource("Animation_2q13o"),
+&"RopeSwingFromRight": SubResource("Animation_406y7"),
+&"RopeSwingLeft": SubResource("Animation_8kgdy"),
+&"RopeSwingMid": SubResource("Animation_43xwb"),
+&"RopeSwingRight": SubResource("Animation_ywyln")
+}
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q3qwu"]
 animation = &"Attack/Combo1"
 
@@ -1280,6 +1373,21 @@ animation = &"Orb"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uqnkr"]
 animation = &"Rope_Idle"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_406y7"]
+animation = &"Rope/RopeSwingFromLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8kgdy"]
+animation = &"Rope/RopeSwingFromRight"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2q13o"]
+animation = &"Rope/RopeSwingLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7ovd3"]
+animation = &"Rope/RopeSwingMid"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8cipp"]
+animation = &"Rope/RopeSwingRight"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_doylp"]
 animation = &"To_Rope"
 
@@ -1290,14 +1398,52 @@ advance_mode = 2
 switch_mode = 2
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ws1fp"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_43xwb"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8cipp"]
+advance_mode = 2
+advance_expression = "anim_rope_swing_dir == -1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_q3efa"]
+advance_mode = 2
+advance_expression = "anim_rope_swing_dir != -1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gq133"]
+advance_mode = 2
+advance_expression = "anim_rope_swing_dir == 1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_esmhp"]
+advance_mode = 2
+advance_expression = "anim_rope_swing_dir != 1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qmg3a"]
+advance_mode = 2
+advance_expression = "anim_rope_swing_dir != 0"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_merf2"]
 states/Rope_Idle/node = SubResource("AnimationNodeAnimation_uqnkr")
-states/Rope_Idle/position = Vector2(401.8, 143.79999)
+states/Rope_Idle/position = Vector2(403.656, -78.600006)
+states/Rope_RopeSwingFromLeft/node = SubResource("AnimationNodeAnimation_406y7")
+states/Rope_RopeSwingFromLeft/position = Vector2(88.40001, -115.03999)
+states/Rope_RopeSwingFromRight/node = SubResource("AnimationNodeAnimation_8kgdy")
+states/Rope_RopeSwingFromRight/position = Vector2(694.8, -84.799995)
+states/Rope_RopeSwingLeft/node = SubResource("AnimationNodeAnimation_2q13o")
+states/Rope_RopeSwingLeft/position = Vector2(-28.400024, -248)
+states/Rope_RopeSwingMid/node = SubResource("AnimationNodeAnimation_7ovd3")
+states/Rope_RopeSwingMid/position = Vector2(402.31998, -220.8)
+states/Rope_RopeSwingRight/node = SubResource("AnimationNodeAnimation_8cipp")
+states/Rope_RopeSwingRight/position = Vector2(735.6, -240.80002)
 states/Start/position = Vector2(202.4, 76.8)
 states/To_Rope/node = SubResource("AnimationNodeAnimation_doylp")
 states/To_Rope/position = Vector2(407.2, 18.199997)
-transitions = ["Start", "To_Rope", SubResource("AnimationNodeStateMachineTransition_merf2"), "To_Rope", "Rope_Idle", SubResource("AnimationNodeStateMachineTransition_pwwud")]
-graph_offset = Vector2(-97, -144)
+transitions = ["Start", "To_Rope", SubResource("AnimationNodeStateMachineTransition_merf2"), "To_Rope", "Rope_Idle", SubResource("AnimationNodeStateMachineTransition_pwwud"), "Rope_RopeSwingFromLeft", "Rope_RopeSwingMid", SubResource("AnimationNodeStateMachineTransition_ws1fp"), "Rope_RopeSwingFromRight", "Rope_RopeSwingMid", SubResource("AnimationNodeStateMachineTransition_43xwb"), "Rope_RopeSwingMid", "Rope_RopeSwingLeft", SubResource("AnimationNodeStateMachineTransition_8cipp"), "Rope_RopeSwingLeft", "Rope_RopeSwingFromLeft", SubResource("AnimationNodeStateMachineTransition_q3efa"), "Rope_RopeSwingMid", "Rope_RopeSwingRight", SubResource("AnimationNodeStateMachineTransition_gq133"), "Rope_RopeSwingRight", "Rope_RopeSwingFromRight", SubResource("AnimationNodeStateMachineTransition_esmhp"), "Rope_Idle", "Rope_RopeSwingMid", SubResource("AnimationNodeStateMachineTransition_qmg3a")]
+graph_offset = Vector2(-199, -309)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_li7pu"]
 animation = &"ThrowSpin"
@@ -1345,7 +1491,7 @@ states/LedgeGrab/position = Vector2(540, 175.65302)
 states/Orb/node = SubResource("AnimationNodeAnimation_x8bts")
 states/Orb/position = Vector2(266.8, -37.6)
 states/Rope/node = SubResource("AnimationNodeStateMachine_merf2")
-states/Rope/position = Vector2(413.19995, 213.05301)
+states/Rope/position = Vector2(414.79996, 213.05301)
 states/Start/position = Vector2(151.2, 122.944)
 states/ThrowSpin/node = SubResource("AnimationNodeAnimation_li7pu")
 states/ThrowSpin/position = Vector2(201, -115)
@@ -1492,6 +1638,7 @@ script = ExtResource("11_doylp")
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_qjstx")
 libraries/Attack = SubResource("AnimationLibrary_b056u")
+libraries/Rope = SubResource("AnimationLibrary_ywyln")
 
 [node name="AnimationTree" type="AnimationTree" parent="Art" unique_id=1654533744]
 root_node = NodePath("../..")
@@ -1514,6 +1661,7 @@ shape = SubResource("CapsuleShape2D_sjva5")
 [node name="GenericAttributes" type="Node2D" parent="." unique_id=152766589]
 
 [node name="EntityStatus" parent="GenericAttributes" unique_id=23286436 instance=ExtResource("14_unl7u")]
+max_health = 1000.0
 
 [node name="InputManager" parent="GenericAttributes" unique_id=1034958145 instance=ExtResource("15_owgun")]
 read_controller_input = true

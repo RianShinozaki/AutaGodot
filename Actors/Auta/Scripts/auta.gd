@@ -15,6 +15,8 @@ static var instance: Auta
 signal orbed
 signal quick_respawned
 
+var anim_rope_swing_dir: int
+
 func _enter_tree():
 	instance = self
 	

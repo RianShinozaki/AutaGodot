@@ -11,7 +11,7 @@ func _ready():
 	super._ready()
 	param = entity.parameters["normal"]
 
-func _physics_process(delta):
+func _process(delta):
 	if not active: return
 	
 	if entity.is_on_floor():

@@ -49,7 +49,7 @@ func _start() -> void:
 	climb_cooldown = climb_cooldown_max
 	grabbed_chain.anchor.chain_collision.connect(on_chain_collision)
 	
-	$"../../Art/AnimationTree".active = false
+	#$"../../Art/AnimationTree".active = false
 	
 func _process(delta: float) -> void:
 	super._process(delta)
@@ -93,6 +93,18 @@ func _physics_process(_delta):
 	var _swing_mult: float = max(0, 0.75 - abs(grabbed_chain.vector_to_anchor().normalized().rotated(PI/2).angle()))
 	var _vector_to_anchor = grabbed_chain.vector_to_anchor().normalized()
 	var _chain_length = grabbed_chain.anchor.length
+	
+	# Animation
+	
+	var mult = -1 if $"../../Art".flip_h else 1
+	
+	if _hor_input > 0:
+		entity.anim_rope_swing_dir = 1 * mult
+	elif _hor_input < 0:
+		entity.anim_rope_swing_dir = -1 * mult
+	else:
+		entity.anim_rope_swing_dir = 0
+	
 	if boost_dir != 0:
 		var _link_radius_factor = float(grabbed_chain.chain_index+1) / _chain_length
 		var _rotated_vector = _vector_to_anchor.rotated(boost_dir * PI/2)
@@ -124,11 +136,7 @@ func _physics_process(_delta):
 		if _link_inst.chain_index <= grabbed_chain.chain_index:
 			_link_inst.get_node("RigidBody2D").apply_force(grabbed_chain.vector_to_anchor().normalized().rotated(PI) * swing_influence/2)
 			_link_inst.get_node("RigidBody2D").apply_force(Vector2.RIGHT * sign(_hor_input) * swing_influence * _swing_mult/2)
-	
-	var mult = -1 if $"../../Art".flip_h else 1
-	var swing_frame_t = clamp(0.5 - mult*_vector_to_anchor.rotated(PI/2).angle()*0.4, 0, 1)
-	print(swing_frame_t)
-	$"../../Art".frame = lerp(swing_frame_range.x, swing_frame_range.y, swing_frame_t)
+
 		
 func _end() -> void:
 	anim.get("parameters/playback").start("Grounded", true)
@@ -136,7 +144,7 @@ func _end() -> void:
 	boost_dir = 0
 	entity.get_node("Art/AfterImageGenerator").call("stop_afterimages")
 	grabbed_chain.anchor.chain_collision.disconnect(on_chain_collision)
-	$"../../Art/AnimationTree".active = true
+	#$"../../Art/AnimationTree".active = true
 	super._end()
 	
 func on_jump():
